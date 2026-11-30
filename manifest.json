@@ -169,6 +169,23 @@
       "sha256": "35a1c24cb2c3b6f3ecdc845db49b417fe0f10a2d1f0898aa5cab548241b73dd9",
       "source_page": "nominal-pipe-size-chart",
       "note": "STD and XS are wall-thickness classes, not schedules. From NPS 12 STD stops thickening while Schedule 40 keeps going, so the two diverge."
+    },
+    {
+      "file": "data/hardness-conversion.csv",
+      "rows": 60,
+      "columns": [
+        "scale",
+        "rockwell",
+        "vickers_hv",
+        "brinell_hbw",
+        "hbw_is_approximate",
+        "brinell_hbs",
+        "tensile_mpa_est"
+      ],
+      "bytes": 1805,
+      "sha256": "caafe9c52ea5c0df68b2fd29ef85fb5554ff90b9611c5f83fc570bb7e852a9a4",
+      "source_page": "hardness-conversion-chart",
+      "note": "Hardness equivalents for non-austenitic steel. Vickers and Brinell are the tabulated ASTM E140 values, not computed. brinell_hbs is the withdrawn steel-ball column, present only where the standard tabulates it. tensile_mpa_est = 3.45 x brinell_hbw, rounded to 10 MPa."
     }
   ]
 }

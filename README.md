@@ -1,7 +1,8 @@
 # Engineering reference tables, as data
 
-Ten CSV datasets covering the tables engineers actually look up: drill sizes, sheet
-metal gauge, AWG wire, pipe schedules, and exact unit-conversion factors.
+Eleven CSV datasets covering the tables engineers actually look up: drill sizes, sheet
+metal gauge, AWG wire, pipe schedules, hardness conversion, and exact unit-conversion
+factors.
 
 The reason this exists: **two correct sources will print the same dimension as two
 different numbers.** 3/32 inch is 2.381 mm if you convert the exact fraction, and
@@ -23,6 +24,7 @@ here names its convention in the column, and `manifest.json` records it per file
 | `data/awg-wire-gauge.csv` | 44 | Derived from the defining formula d = 0.005 x 92^((36-n)/39) in, not copied from a printed table. area_mm2 and circular_mils are second-order quantities. |
 | `data/pipe-schedule-40-80.csv` | 23 | ASME B36.10M. Outside diameter and wall thickness are the defining values; bore and weight are derived. NPS 22 is omitted because no source publishes its Schedule 40/80 wall thickness. |
 | `data/pipe-wall-classes.csv` | 7 | STD and XS are wall-thickness classes, not schedules. From NPS 12 STD stops thickening while Schedule 40 keeps going, so the two diverge. |
+| `data/hardness-conversion.csv` | 60 | Hardness equivalents for non-austenitic steel. Vickers and Brinell are the tabulated ASTM E140 values, not computed. brinell_hbs is the withdrawn steel-ball column, present only where the standard tabulates it. tensile_mpa_est = 3.45 x brinell_hbw, rounded to 10 MPa. |
 
 `manifest.json` carries row counts, column lists, SHA-256 per file, and the source
 page for each dataset.
@@ -49,6 +51,7 @@ page for each dataset.
 | Drill bits | ANSI/ASME B94.11M for number and letter sizes; exact n/64 for fractional; ISO 235 for metric |
 | AWG | the defining formula d = 0.005 x 92^((36-n)/39) inch. The ASTM B258 nominal table is this formula rounded to 4 decimals |
 | Pipe | ASME B36.10M. Outside diameter and wall thickness are defining values; bore and weight are derived at 7850 kg/m3 |
+| Hardness | ASTM E140 Tables 1 and 2 for non-austenitic steels. Vickers and Brinell are read from the table; tensile strength is 3.45 x HBW |
 
 How each dataset was established, and what was compared against an outside copy:
 
@@ -64,11 +67,15 @@ How each dataset was established, and what was compared against an outside copy:
 | `awg-wire-gauge` | Defining formula d = 0.005 x 92^((36-n)/39) inch. | Three publishers; 43 of 44 agree. Engineering ToolBox prints 22 AWG as 0.0254 in where the formula gives 0.0253 in. |
 | `pipe-schedule-40-80` | ASME B36.10M outside diameter and wall thickness. Bore and weight are derived. | Four published reproductions (Kamal Piping, Reuven Engineering Tools, PandaPipe, AlternaMetals), read 25 October 2026; agree on every outside diameter and on Schedule 40 and 80 wall thickness. |
 | `pipe-wall-classes` | ASME B36.10M STD and XS wall classes. | Covered by the same four reproductions. |
+| `hardness-conversion` | ASTM E140 Tables 1 and 2 for non-austenitic steels. Vickers and Brinell are read from the table, not computed. Tensile strength is the only derived column: 3.45 x HBW, the metric form of the 500 psi rule. | Six published reproductions read 1 December 2026 and compared at every five-point anchor from 20 to 60 HRC. The Vickers column agrees exactly at 25, 30, 40, 50 and 60 HRC and differs at 20, 35, 45 and 55. At 45 HRC one copy prints 451 Vickers and 428 Brinell where the others print 446 and 421; the rows immediately above and below settle which is right, and the case is written up on the source page. Not compared against a licensed copy of ASTM E140. |
 
 Where two published sources disagree, the disagreement is resolved and documented
-rather than averaged away. That happens in exactly two places, both recorded above:
-letter K in the drill table, and 22 AWG. Derivation notes:
-https://enginstack.com/methodology
+rather than averaged away. That happens in three places, all recorded above: letter K
+in the drill table, 22 AWG in the wire table, and the 45 HRC row of the hardness
+table. The hardness case is worth reading because it is decided by arithmetic rather
+than by the standing of the two sources: the rows immediately above and below 45 HRC
+make a smooth progression with one candidate value and not with the other. Derivation
+notes: https://enginstack.com/methodology
 
 ## What this does not verify
 
